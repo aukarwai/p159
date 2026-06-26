@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073b22">
+<title>JESUS · P116 Field Trial V3 True-Light Cockpit</title>
+<style>
+:root{--green:#14c767;--green2:#0c7f42;--deep:#06140d;--deep2:#092015;--panel:#fbfff9;--half:#f2f8f0;--ink:#0e1a13;--muted:#69786c;--line:rgba(14,26,19,.16);--gold:#b99844;--red:#c74337;--amber:#b47a1f;--blue:#2e6d8f;--mono:ui-monospace,"SF Mono",Menlo,monospace;--sans:-apple-system,"SF Pro Text",system-ui,sans-serif;--serif:ui-serif,"New York",Georgia,serif}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%} body{margin:0;background:linear-gradient(180deg,#eff8ee 0%,#fbfff9 48%,#071910 100%);font-family:var(--sans);color:var(--ink);padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 30px)}
+.wrap{max-width:570px;margin:0 auto;padding:0 12px} .top{position:sticky;top:0;z-index:10;background:rgba(251,255,249,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:12px;margin-bottom:10px;box-shadow:0 12px 28px rgba(6,20,13,.09)}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:10px} .title{font-family:var(--serif);font-size:23px;letter-spacing:.16em;font-weight:900;color:#073b22} .sub{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px} .price{font-family:var(--mono);font-size:28px;font-weight:900;letter-spacing:.02em;text-align:right;color:#073b22} .clock{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px} .chip{border:1px solid var(--line);border-radius:999px;padding:7px 8px;font-family:var(--mono);font-size:9px;text-align:center;color:var(--muted);background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .chip.ok{color:#067a3a;border-color:rgba(20,199,103,.45);background:#effff5} .chip.bad{color:var(--red);border-color:rgba(199,67,55,.45);background:#fff5f3} .chip.warn{color:var(--amber);border-color:rgba(180,122,31,.35);background:#fff9ed}
+.card{background:rgba(251,255,249,.96);border:1px solid var(--line);border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 10px 28px rgba(6,20,13,.07)} .card.dark{background:#071910;color:#eef8ef;border-color:rgba(248,251,246,.16)} .card.commandCard{border-color:rgba(20,199,103,.40);box-shadow:0 13px 34px rgba(20,199,103,.10)}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px} .dark .label{color:#94a99b} .command{font-family:var(--serif);font-size:30px;line-height:1.08;font-weight:900;letter-spacing:.08em;color:#0a6538} .dark .command{color:var(--green)} .answer{font-size:14px;line-height:1.45;margin-top:8px} .targets{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px} .dark .targets{color:#9fb3a5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;min-width:0} .dark .metric{background:#0d2418;border-color:rgba(248,251,246,.14)} .metric b{display:block;font-family:var(--mono);font-size:16px;color:#073b22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dark .metric b{color:#effff3} .metric span{font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase} .dark .metric span{color:#95a99b}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px} .pill{font-family:var(--mono);font-size:9px;border:1px solid var(--line);border-radius:999px;padding:5px 8px;background:#fff;color:var(--muted)} .pill.green{color:#067a3a;border-color:rgba(20,199,103,.45)} .pill.amber{color:var(--amber);border-color:rgba(180,122,31,.40)} .pill.red{color:var(--red);border-color:rgba(199,67,55,.40)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} button{border:1px solid rgba(20,199,103,.45);background:#073b22;color:#effff3;border-radius:16px;padding:11px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase} button.secondary{background:#fff;color:#073b22;border-color:var(--line)} button.danger{background:#fff4f1;color:var(--red);border-color:rgba(199,67,55,.35)} .log{font-family:var(--mono);font-size:10px;line-height:1.55;max-height:260px;overflow:auto;color:#c7d8ca} .log div{padding:5px 0;border-bottom:1px solid rgba(248,251,246,.08)} .oktxt{color:#8ff0ac} .warntxt{color:#e7c47d} .badtxt{color:#ff9a91} .small{font-size:11px;color:var(--muted);line-height:1.45} .dark .small{color:#9fb3a5}
+@media(max-width:380px){.command{font-size:26px} .grid3{grid-template-columns:1fr} .price{font-size:24px}}
+
+.p159RescuePanel{margin-top:12px;border:1px solid rgba(127,255,212,.35);background:rgba(0,40,35,.22);border-radius:14px;padding:12px}
+.p159JsonBox{width:100%;min-height:190px;margin-top:10px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#05070c;color:#d7fff3;font-family:ui-monospace,Menlo,monospace;font-size:10px;line-height:1.35;padding:10px;white-space:pre;overflow:auto}
+.p159RescuePanel .label{color:#9ff}
+</style>
+
+<style id="jesus-p68-reservoir-style">
+.reservoirTruthCard{margin:18px 0;padding:16px;border:1px solid rgba(170,255,210,.25);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(40,120,80,.08));}
+.reservoirTruthGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reservoirTruthBox{padding:12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.reservoirTruthBox b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.reservoirTruthBox span{font-size:14px;font-weight:800}.reservoirTruthText{font-size:12px;line-height:1.45;opacity:.84;margin-top:10px}
+@media(max-width:720px){.reservoirTruthGrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div><div class="title">JESUS</div><div class="sub">P116 field trial v3 true-light cockpit · 1000PEPEUSDT</div></div>
+      <div><div class="price" id="livePrice">—</div><div class="clock" id="mytClock">MYT —</div></div>
+    </div>
+    <div class="strip"><div class="chip warn" id="feedChip">FEED BOOT</div><div class="chip warn" id="barChip">BAR —</div><div class="chip warn" id="memoryChip">MEMORY —</div></div>
+  </header>
+
+  <section class="card dark commandCard">
+    <div class="label">What if I took a trade now?</div>
+    <div class="command" id="commandWord">NO VERDICT</div>
+    <div class="answer" id="commandAnswer">Bootstrapping live feed, candle memory, command basket, conviction court, and tactical clocks.</div>
+    <div class="targets" id="commandTargets">Targets: —</div>
+    <div class="pillrow"><span class="pill" id="promotionPill">PROMOTION —</span><span class="pill" id="volumePill">VOLUME —</span><span class="pill" id="leakPill">LEAK AUDIT —</span></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Conviction Court</div>
+    <div class="grid3"><div class="metric"><b id="convictionStatus">—</b><span>conviction</span></div><div class="metric"><b id="convictionScore">—</b><span>score</span></div><div class="metric"><b id="volumeStatus">—</b><span>volume</span></div></div>
+    <div class="small" id="convictionText" style="margin-top:10px">Waiting for live-safe state.</div>
+  </section>
+
+  <section class="card">
+    <div class="label">Tactical Dirty-Path Clock</div>
+    <div class="grid2"><div class="metric"><b id="tacticalStatus">—</b><span>clock status</span></div><div class="metric"><b id="tacticalAge">—</b><span>age / path</span></div></div>
+    <div class="small" id="tacticalText" style="margin-top:10px">No tactical clock active.</div>
+  </section>
+
+  <section class="card">
+    <div class="label">Live field</div>
+    <div class="grid2"><div class="metric"><b id="sourceText">—</b><span>source</span></div><div class="metric"><b id="rangeText">—</b><span>24h low → high</span></div><div class="metric"><b id="pointsText">—</b><span>1m change points</span></div><div class="metric"><b id="stateText">—</b><span>runtime state</span></div></div>
+    <div class="small" style="margin-top:10px">P32 is a cockpit harness, not final production birth. It is live-safe, non-monetary, and refuses future-label leakage.</div>
+  </section>
+
+  <section class="card">
+    <div class="label">Operator discipline</div>
+    <div class="grid2"><div class="metric"><b id="disciplineStatus">—</b><span>discipline</span></div><div class="metric"><b id="eventAge">—</b><span>event age</span></div></div>
+    <div class="small" id="disciplineText" style="margin-top:10px">Waiting for live state.</div>
+  </section>
+
+
+
+  <section class="card" id="p99OperatorPulseShield">
+    <div class="label">P99 Operator Pulse Conflict Shield</div>
+    <div class="grid2">
+      <div class="metric"><b>OFF-GRID BLOCK</b><span>personal shield</span></div>
+      <div class="metric"><b>PULSE WAIT</b><span>weak/conflict rail</span></div>
+      <div class="metric"><b>NO FORCE</b><span>mission alive</span></div>
+      <div class="metric"><b>WATCH ONLY</b><span>hidden reservoir</span></div>
+    </div>
+    <div class="small" style="margin-top:10px">P99 doctrine: if the operator wants to act while JESUS shows weak pulse, hidden reservoir, mission-alive, late entry, or no nearby rail, the cockpit must warn first. This is not a new signal; it is a behavioural shield.</div>
+  </section>
+
+  <section class="card" id="p100TrueLights">
+    <div class="label">P100 Multiple True Lights</div>
+    <div class="grid2">
+      <div class="metric"><b>STRICT</b><span>narrow clean rail</span></div>
+      <div class="metric"><b>TACTICAL</b><span>wide dirty rail</span></div>
+      <div class="metric"><b>MACRO 900</b><span>245m runway</span></div>
+      <div class="metric"><b>PULSE</b><span>rail support</span></div>
+      <div class="metric"><b>NO FORCE</b><span>absence truth</span></div>
+      <div class="metric"><b>RESERVOIR</b><span>watch only</span></div>
+    </div>
+    <div class="small" style="margin-top:10px">P100 doctrine: JESUS is not one forced answer. It is a rail-selection governor with multiple true lights. Tradeable edge and non-tradeable range must never be confused.</div>
+  </section>
+
+
+
+  <section class="card" id="p105ShapedDataGovernor">
+    <div class="label">P105 Shaped-Data Dual Governor</div>
+    <div class="grid2">
+      <div class="metric"><b>PULSE</b><span>pressure wave support</span></div>
+      <div class="metric"><b>WAVELET</b><span>multi-scale shape support</span></div>
+      <div class="metric"><b>CONFLICT</b><span>wait / downgrade</span></div>
+      <div class="metric"><b>ALIGNMENT</b><span>rail confidence</span></div>
+    </div>
+    <div class="small" style="margin-top:10px">P105 doctrine: shaped data does not create naked trades. It confirms, weakens, or conflicts with already-valid JESUS rails. When pulse and wavelet disagree, operator patience is stronger than forced activity.</div>
+  </section>
+
+  <section class="card dark">
+    <div class="label">Evidence log</div>
+    <div class="log" id="evidenceLog"></div>
+    <div class="btns"><button id="exportBtn">Export Evidence</button><button class="secondary" id="syncBtn">Manual Sync</button><button class="secondary" id="markBtn">Mark Observation</button><button class="danger" id="clearBtn">Clear Log</button></div>
+    <div class="p159RescuePanel" id="p159Panel">
+      <div class="label">P159 hardened iOS export rescue</div>
+      <div class="small" id="p159Status">No export prepared yet. This panel is for evidence capture only; command logic is untouched.</div>
+      <div class="btns">
+        <button class="secondary" id="p159PrepareBtn">Prepare / Refresh JSON</button>
+        <button class="secondary" id="p159CopyBtn">Copy JSON</button>
+        <button class="secondary" id="p159ShareBtn">Share JSON</button>
+        <button class="secondary" id="p159DownloadTxtBtn">Download TXT</button>
+      </div>
+      <textarea id="p159JsonBox" class="p159JsonBox" readonly placeholder="Prepared evidence JSON will appear here so iPhone download failure cannot trap the run."></textarea>
+      <div class="btns">
+        <button class="secondary" id="p159ChunkPrev">Prev Chunk</button>
+        <button class="secondary" id="p159CopyChunk">Copy Chunk</button>
+        <button class="secondary" id="p159ChunkNext">Next Chunk</button>
+      </div>
+      <div class="small" id="p159ChunkStatus">Chunk 0/0</div>
+      <div class="small">Protocol: before closing the tab, press Prepare / Refresh JSON, then Copy JSON or Share JSON. If full copy fails, copy chunks one by one.</div>
+    </div>
+  </section>
+</div>
+<script>
+/* JESUS P18 LIVE-SAFE KERNEL PACK
+   Clean slate project. Non-monetary. 1000PEPEUSDT only.
+   This file is NOT the final dashboard. It is a JS-distillable decision kernel.
+   Rule: no future target labels, no future touch times, no PNL/money values.
+*/
+(function(){
+  'use strict';
+
+  const JESUS_P18 = {
+    VERSION: 'P18_LIVE_SAFE_KERNEL_PACK',
+    SYMBOL: '1000PEPEUSDT',
+    TZ: 'MYT',
+    POINT: 0.0000001,
+    PROMOTION_LAW: {
+      threshold: 0.80,
+      rule: 'Command-grade requires >80% across IS/OOS robustness folds for relevant targets.',
+      promotedTargets: ['clean_first_350p','directed_350p','directed_500p','directed_700p'],
+      unpromotedTargets: ['directed_900p','directed_1000p','directed_1100p']
+    },
+
+    // P15/P16 robust micro command. All fields must be computed at decision time.
+    isMicroCommand350700: function(s){
+      return s.p13_clean_war_status === 'CLEAN_FIRST_WAR_CANDIDATE_79'
+          && (s.p8_mirror_band === 'NEUTRAL' || s.p8_mirror_band === 'DIRTY_SCOUT');
+    },
+
+    isTacticalNarrowHour: function(s){
+      return s.p13_clean_war_status === 'CLEAN_FIRST_WAR_CANDIDATE_79'
+          && s.direction_v1 === 'SHORT'
+          && [12,13,15,16].indexOf(Number(s.myt_hour)) >= 0;
+    },
+
+    isTacticalFastHorizon: function(s){
+      return s.p13_clean_war_status === 'CLEAN_FIRST_WAR_CANDIDATE_79'
+          && s.p7_predicted_horizon === '0-13m';
+    },
+
+    isTacticalStateSeal: function(s){
+      return s.p13_clean_war_status === 'CLEAN_FIRST_WAR_CANDIDATE_79'
+          && (s.state_pred_p7 === 'ACTUAL_STATE' || s.state_pred_p7 === 'RESIDUAL_STATE');
+    },
+
+    classifyTradeNow: function(s){
+      if(!s || s.feed_stale || s.bar_stale){
+        return {status:'NO_VERDICT_STALE', grade:'VOID', answer:'NO VERDICT: feed/bar stale. Refresh/sync before judging.', targets:[]};
+      }
+      if(this.isMicroCommand350700(s)){
+        return {status:'MICRO_COMMAND_350_700_ROBUST_LOW_VOLUME', grade:'COMMAND', answer:'TRADE NOW / MICRO COMMAND: 350-700p lane only; rare clean-grade lane.', targets:['350p','500p','700p']};
+      }
+      if(this.isTacticalNarrowHour(s)){
+        return {status:'TACTICAL_NARROW_HOUR_350_700_UNDER_EMBARGO', grade:'TACTICAL', answer:'TACTICAL TRADE NOW: strong 350-700p profile, but not robust across every fold. Do not treat as clean command.', targets:['350p','500p','700p']};
+      }
+      if(this.isTacticalFastHorizon(s)){
+        return {status:'TACTICAL_FAST_HORIZON_350_700_LOW_SAMPLE', grade:'TACTICAL', answer:'TACTICAL FAST WINDOW: low-sample fast horizon. Needs live speed confirmation.', targets:['350p','500p','700p']};
+      }
+      if(this.isTacticalStateSeal(s)){
+        return {status:'TACTICAL_STATE_SEAL_350_700_UNDER_EMBARGO', grade:'TACTICAL', answer:'TACTICAL STATE SEAL: state is favorable but clean path is not fully promoted.', targets:['350p','500p','700p']};
+      }
+      if(s.p13_clean_war_status === 'DIRECTIONAL_ASCEND_CLEAN_UNPROVEN'){
+        return {status:'DIRECTION_ONLY_NOT_CLEAN_COMMAND', grade:'TACTICAL', answer:'DIRECTION LIKELY, CLEAN PATH UNPROVEN: do not treat as a clean entry.', targets:['350p','500p','700p']};
+      }
+      if(s.p13_clean_war_status === 'WAIT_FOR_SECOND_CONFIRMATION'){
+        return {status:'WAIT_CONFIRMATION_NOT_CLEAN_COMMAND', grade:'WAIT', answer:'WAIT: revival/mirror field. Require second confirmation before any entry.', targets:[]};
+      }
+      if(s.p13_clean_war_status === 'SCALP_NOW_LIVE_SAFE_UNPROMOTED'){
+        return {status:'SCALP_RESEARCH_NOT_COMMAND', grade:'TACTICAL', answer:'SCALP RESEARCH ONLY: not command-grade under >80 law.', targets:['350p']};
+      }
+      if(s.p13_clean_war_status === 'AVOID_IMMEDIATE_TRADE'){
+        return {status:'AVOID', grade:'AVOID', answer:'AVOID: immediate trade not justified.', targets:[]};
+      }
+      return {status:'WATCH_ONLY', grade:'WATCH', answer:'WATCH ONLY: insufficient command-grade clarity.', targets:[]};
+    },
+
+    noLookaheadForbiddenFields: [
+      'fav350_t','adv350_t','fav500_t','adv500_t','fav700_t','adv700_t','fav900_t','adv900_t',
+      'first_dir_350_m','first_adverse_350_m','clean_first_350','hit_dir_350p_79m','hit_dir_500p_79m',
+      'hit_dir_700p_79m','hit_dir_900p_79m','dir_points','path_sequence_p9','path_family_p9'
+    ],
+
+    auditLiveState: function(s){
+      const leaks=[];
+      for(const k of this.noLookaheadForbiddenFields){ if(Object.prototype.hasOwnProperty.call(s,k)) leaks.push(k); }
+      return {ok: leaks.length===0, leaks: leaks};
+    }
+  };
+
+  if(typeof window !== 'undefined') window.JESUS_P18 = JESUS_P18;
+  if(typeof module !== 'undefined') module.exports = JESUS_P18;
+})();
+
+</script>
+<script>
+/* JESUS_PHASE21_OPERATOR_DISCIPLINE_OVERLAY - live-safe, non-monetary operator discipline overlay */
+const JESUS_P21_PERSONAL_CALIBRATION = {
+  "off_grid": {
+    "flag": "OFF_GRID_NO_PRIOR_79M_EVENT",
+    "count": 143,
+    "positive_points_rate": 0.4965034965034965
+  },
+  "late_gt39": {
+    "flag": "LATE_AFTER_EVENT_GT39M",
+    "count": 4,
+    "positive_points_rate": 0.5
+  },
+  "tactical_match": {
+    "flag": "TACTICAL_MATCH_WINDOW",
+    "count": 5,
+    "positive_points_rate": 0.4
+  },
+  "command_match": {
+    "flag": "COMMAND_MATCH_WINDOW",
+    "count": 0,
+    "positive_points_rate": NaN
+  },
+  "personal_pairs": 166,
+  "orders_after_event_coverage": 22
+};
+
+function jesusP21OperatorDiscipline(input) {
+  // input is live-safe current state only. No future target labels, no P&L, no money fields.
+  const s = input || {};
+  const currentSide = s.currentSide || s.intended_side || null; // optional: LONG/SHORT if user marks intended trade
+  const eventAge = Number.isFinite(+s.event_age_m) ? +s.event_age_m : null;
+  const answer = s.p17_trade_now_answer || s.trade_now_answer || s.trade_now_status_p12 || 'UNKNOWN';
+  const eventDir = s.direction_v1 || null;
+  const command = !!s.p17_command_grade || s.p16_operator_status === 'MICRO_COMMAND_350_700_ROBUST_LOW_VOLUME';
+  const tactical = !!s.p17_tactical_grade;
+  const mirrorBand = s.p8_mirror_band || 'UNKNOWN';
+  const stale = !!s.stale || !!s.feed_stale || !!s.browser_stale;
+  if (stale) return {status:'STALE_NO_DECISION', severity:'RED', text:'No decision. Feed/browser freshness is stale.'};
+  if (!eventDir || answer === 'UNKNOWN') return {status:'OFF_GRID_NO_TRADE_NOW', severity:'RED', text:'No JESUS event context. Your history shows off-grid entries are coin-flip-like; wait for a live state.'};
+  if (eventAge !== null && eventAge > 58) return {status:'VERY_LATE_ENTRY_DANGER', severity:'RED', text:'Event is older than 58m. Treat as stale/late; do not chase the old state.'};
+  if (eventAge !== null && eventAge > 39) return {status:'LATE_ENTRY_WARNING', severity:'AMBER', text:'Event is older than 39m. Entry may be late; prefer fresh confirmation or stand down.'};
+  if (currentSide && eventDir && currentSide !== eventDir) return {status:'CONTRA_JESUS_DIRECTION_WARNING', severity:'RED', text:'Your intended side is against JESUS direction. This is not command-grade.'};
+  if (command) return {status:'COMMAND_DISCIPLINE_GREEN', severity:'GREEN', text:'Command-grade micro lane only: 350–700p promoted; 900p is not promoted.'};
+  if (tactical) return {status:'TACTICAL_ONLY_SIZE_DOWN', severity:'AMBER', text:'Tactical/frequency state only. Use as scout/scalp logic, not command-grade.'};
+  if (mirrorBand === 'MIRROR_DANGER') return {status:'MIRROR_DANGER_WAIT', severity:'RED', text:'Mirror danger detected. Wait for second confirmation or avoid.'};
+  if (String(answer).includes('WAIT')) return {status:'WAIT_CONFIRMATION', severity:'AMBER', text:'Do not enter immediately. Wait for confirmation after adverse pressure clears.'};
+  if (String(answer).includes('WATCH')) return {status:'WATCH_ONLY', severity:'AMBER', text:'Watch only. No clean command-grade status.'};
+  if (String(answer).includes('AVOID')) return {status:'AVOID', severity:'RED', text:'Avoid. Current state is not trade-now worthy.'};
+  return {status:'UNPROMOTED_STATE', severity:'AMBER', text:'State is not promoted under the >80 law.'};
+}
+
+</script>
+<script>
+/* JESUS_PHASE23_LIVE_MEMORY_EVIDENCE_LOGGER
+   Clean-slate project. Non-monetary. Browser-local evidence and candle memory.
+   This module stores only time, price, points, status, state, source, and diagnostics.
+   It deliberately avoids P&L, fees, notional, quote-value, and any money-equivalent fields.
+*/
+(function(){
+  'use strict';
+  const STORAGE_PREFIX = 'JESUS_P23_';
+  const KEYS = {
+    candles: STORAGE_PREFIX + 'CANDLE_MEMORY_V1',
+    events: STORAGE_PREFIX + 'EVIDENCE_LOG_V1',
+    session: STORAGE_PREFIX + 'SESSION_META_V1',
+    settings: STORAGE_PREFIX + 'SETTINGS_V1'
+  };
+  const DEFAULTS = {
+    maxCandles: 5000,
+    maxEvents: 6000,
+    maxAgeMs: 9 * 24 * 60 * 60 * 1000,
+    symbol: '1000PEPEUSDT',
+    point: 0.0000001
+  };
+  function now(){ return Date.now(); }
+  function safeJSON(x, fallback){ try { return JSON.parse(x); } catch(e){ return fallback; } }
+  function storageOK(){ try { const k='JESUS_P23_PROBE'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; } catch(e){ return false; } }
+  function readKey(k, fallback){ if(!storageOK()) return fallback; return safeJSON(localStorage.getItem(k), fallback); }
+  function writeKey(k, v){ if(!storageOK()) return false; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function minuteKey(t){ return Math.floor(Number(t || now()) / 60000) * 60000; }
+  function newSessionId(){ return 'JESUS-' + new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14) + '-' + Math.random().toString(36).slice(2,8).toUpperCase(); }
+  function getSession(){
+    let s = readKey(KEYS.session, null);
+    if(!s || !s.sessionId){ s = {sessionId:newSessionId(), createdAt:now(), lastSeenAt:now(), exports:0}; writeKey(KEYS.session, s); }
+    s.lastSeenAt = now(); writeKey(KEYS.session, s); return s;
+  }
+  function sanitizeCandle(c){
+    if(!c) return null;
+    const out = {t:minuteKey(c.t), o:+c.o, h:+c.h, l:+c.l, c:+c.c, source:String(c.source||'unknown').slice(0,24)};
+    if(!(out.t>0 && out.o>0 && out.h>0 && out.l>0 && out.c>0)) return null;
+    return out;
+  }
+  function loadCandles(){
+    const raw = readKey(KEYS.candles, []);
+    const cutoff = now() - DEFAULTS.maxAgeMs;
+    return (Array.isArray(raw)?raw:[]).map(sanitizeCandle).filter(Boolean).filter(c=>c.t>=cutoff).sort((a,b)=>a.t-b.t).slice(-DEFAULTS.maxCandles);
+  }
+  function saveCandles(candles){
+    const cleaned = (Array.isArray(candles)?candles:[]).map(sanitizeCandle).filter(Boolean).sort((a,b)=>a.t-b.t).slice(-DEFAULTS.maxCandles);
+    return writeKey(KEYS.candles, cleaned);
+  }
+  function upsertCandle(candle){
+    const c = sanitizeCandle(candle); if(!c) return loadCandles();
+    const arr = loadCandles(); const idx = arr.findIndex(x=>x.t===c.t);
+    if(idx>=0){ arr[idx] = {t:c.t, o:arr[idx].o, h:Math.max(arr[idx].h,c.h), l:Math.min(arr[idx].l,c.l), c:c.c, source:c.source}; }
+    else arr.push(c);
+    saveCandles(arr); return arr.sort((a,b)=>a.t-b.t).slice(-DEFAULTS.maxCandles);
+  }
+  function sanitizeEvent(e){
+    const deny = /pnl|profit|loss|fee|amount|notional|quote|money|usd|usdt_value|value/i;
+    const out = {};
+    for(const k in (e||{})){
+      if(deny.test(k)) continue;
+      const v=e[k];
+      if(v===undefined || typeof v==='function') continue;
+      if(typeof v==='number' || typeof v==='boolean' || v===null) out[k]=v;
+      else out[k]=String(v).slice(0,220);
+    }
+    out.t = Number.isFinite(+out.t) ? +out.t : now();
+    out.sessionId = out.sessionId || getSession().sessionId;
+    return out;
+  }
+  function logEvent(e){
+    const arr = readKey(KEYS.events, []); const ev = sanitizeEvent(e);
+    const next = (Array.isArray(arr)?arr:[]).concat([ev]).slice(-DEFAULTS.maxEvents);
+    writeKey(KEYS.events, next); return ev;
+  }
+  function loadEvents(){ return readKey(KEYS.events, []); }
+  function freshness(lastLive, lastBar){
+    const t=now(); const liveAge = lastLive ? t-lastLive : Infinity; const barAge = lastBar ? t-lastBar : Infinity;
+    return {
+      liveAgeMs: liveAge,
+      barAgeMs: barAge,
+      feedFresh: liveAge < 15000,
+      barFresh: barAge < 180000,
+      browserFresh: !document.hidden,
+      status: (liveAge<15000 && barAge<180000 && !document.hidden) ? 'FRESH' : (liveAge<30000 ? 'WATCH' : 'STALE')
+    };
+  }
+  function exportBundle(extra){
+    const s = getSession(); s.exports = (s.exports||0)+1; s.lastExportAt=now(); writeKey(KEYS.session,s);
+    const bundle = {
+      schema:'JESUS_PHASE159_EVIDENCE_BUNDLE_V5_HARDENED_EXPORT',
+      createdAt: new Date().toISOString(),
+      session: s,
+      settings: readKey(KEYS.settings, DEFAULTS),
+      candles: loadCandles(),
+      events: loadEvents(),
+      extra: extra || null,
+      nonMonetarySeal: true,
+      forbiddenMoneyFields: ['Amount','Fee','Realized PNL','notional','quote value','money','P&L']
+    };
+    return bundle;
+  }
+  function downloadBundle(extra){
+    const bundle = exportBundle(extra);
+    const blob = new Blob([JSON.stringify(bundle,null,2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jesus_phase159_hardened_true_light_evidence_bundle_' + bundle.session.sessionId + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    logEvent({type:'EXPORT_BUNDLE', status:'DONE', candleCount:bundle.candles.length, eventCount:bundle.events.length});
+    return bundle;
+  }
+  function clearEvidence(){ writeKey(KEYS.events, []); logEvent({type:'CLEAR_EVIDENCE', status:'DONE'}); }
+  function clearCandles(){ writeKey(KEYS.candles, []); logEvent({type:'CLEAR_CANDLES', status:'DONE'}); }
+  const API = {VERSION:'P159_TRUE_LIGHT_HARDENED_EVIDENCE_LOGGER', KEYS, DEFAULTS, storageOK, getSession, loadCandles, saveCandles, upsertCandle, logEvent, loadEvents, freshness, exportBundle, downloadBundle, clearEvidence, clearCandles};
+  if(typeof window !== 'undefined') window.JESUS_P23 = API;
+  if(typeof module !== 'undefined') module.exports = API;
+})();
+
+</script>
+<script>
+/* JESUS_PHASE159_HARDENED_IOS_EXPORTER
+   Evidence-capture only. No command logic changes. Adds copy/share/TXT/chunk fallbacks.
+*/
+(function(){
+  'use strict';
+  const CHUNK=120000;
+  let lastText='', chunkIndex=0, lastBundle=null;
+  function E(id){return document.getElementById(id)}
+  function safe(s){return String(s==null?'':s)}
+  function stamp(){return new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14)}
+  function setStatus(msg, bad){const el=E('p159Status'); if(el){el.textContent=msg; el.style.color=bad?'#ff9aa2':'#9ff';}}
+  function updateChunkStatus(){
+    const total=lastText?Math.ceil(lastText.length/CHUNK):0;
+    if(chunkIndex>=total) chunkIndex=Math.max(0,total-1);
+    const el=E('p159ChunkStatus'); if(el) el.textContent=total?('Chunk '+(chunkIndex+1)+'/'+total+' · chars '+lastText.length):'Chunk 0/0';
+  }
+  function build(extra){
+    if(!window.JESUS_P23 || !window.JESUS_P23.exportBundle){setStatus('JESUS evidence API not available yet.', true); return null;}
+    const b=window.JESUS_P23.exportBundle(Object.assign({p159_hardened_export:true, exportMethod:'prepare_visible_json'}, extra||{}));
+    b.schema='JESUS_PHASE159_EVIDENCE_BUNDLE_V5_HARDENED_EXPORT';
+    b.exportFallbacks=['visible_textarea','clipboard','web_share_file','txt_download','chunked_copy'];
+    b.p159NonIntegrationSeal='Evidence capture only. No JESUS command logic changed.';
+    return b;
+  }
+  function prepare(extra){
+    try{
+      lastBundle=build(extra); if(!lastBundle) return null;
+      lastText=JSON.stringify(lastBundle,null,2); chunkIndex=0;
+      const box=E('p159JsonBox'); if(box){box.value=lastText; box.focus(); try{box.select();}catch(e){}}
+      try{
+        localStorage.setItem('JESUS_P159_LAST_VISIBLE_EXPORT', lastText);
+        localStorage.setItem('JESUS_P159_LAST_VISIBLE_EXPORT_AT', String(Date.now()));
+      }catch(e){}
+      updateChunkStatus();
+      const ev=(lastBundle.events||[]).length, ca=(lastBundle.candles||[]).length;
+      setStatus('Prepared visible evidence JSON · '+ca+' candles · '+ev+' events · '+Math.round(lastText.length/1024)+' KB. Copy/share before closing tab.', false);
+      return lastBundle;
+    }catch(err){setStatus('Prepare failed: '+err.message, true); return null;}
+  }
+  async function copyText(text, label){
+    if(!text){setStatus('Nothing prepared. Press Prepare first.', true); return false;}
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){await navigator.clipboard.writeText(text); setStatus((label||'JSON')+' copied to clipboard. Paste it into Notes/email now.', false); return true;}
+    }catch(e){}
+    const box=E('p159JsonBox'); if(box){box.focus(); box.select(); setStatus('Auto-copy blocked. Text selected. Use Copy, then paste into Notes/email.', true); return false;}
+    setStatus('Copy unavailable. Use visible JSON text manually.', true); return false;
+  }
+  async function copyAll(){ if(!lastText) prepare(); await copyText(lastText,'Full JSON'); }
+  async function copyChunk(){
+    if(!lastText) prepare(); if(!lastText)return;
+    const total=Math.ceil(lastText.length/CHUNK);
+    const piece=lastText.slice(chunkIndex*CHUNK,(chunkIndex+1)*CHUNK);
+    await copyText(piece,'Chunk '+(chunkIndex+1)+'/'+total);
+  }
+  function downloadText(ext,mime){
+    if(!lastText) prepare(); if(!lastText)return;
+    try{
+      const blob=new Blob([lastText],{type:mime||'text/plain'});
+      const a=document.createElement('a');
+      const sid=(lastBundle&&lastBundle.session&&lastBundle.session.sessionId)||'NOSESSION';
+      a.href=URL.createObjectURL(blob);
+      a.download='jesus_phase159_evidence_'+sid+'.'+ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+      setStatus('Download attempted. If iPhone says cannot download, use Copy JSON or Share JSON.', false);
+    }catch(e){setStatus('Download failed: '+e.message+'. Use Copy JSON.', true);}
+  }
+  async function shareJSON(){
+    if(!lastText) prepare(); if(!lastText)return;
+    try{
+      const sid=(lastBundle&&lastBundle.session&&lastBundle.session.sessionId)||'NOSESSION';
+      const file=new File([lastText],'jesus_phase159_evidence_'+sid+'.json',{type:'application/json'});
+      if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+        await navigator.share({files:[file],title:'JESUS P159 Evidence',text:'JESUS P159 hardened evidence bundle'});
+        setStatus('Share sheet opened. Save to Files or send to yourself.', false);
+      }else if(navigator.share){
+        await navigator.share({title:'JESUS P159 Evidence JSON',text:lastText.slice(0,60000)});
+        setStatus('Shared text preview. For full evidence, use Copy JSON/chunks.', false);
+      }else{
+        setStatus('Share not available. Use Copy JSON/chunks.', true);
+      }
+    }catch(e){setStatus('Share cancelled/failed. Use Copy JSON/chunks.', true);}
+  }
+  function bind(){
+    const prep=E('p159PrepareBtn'), copy=E('p159CopyBtn'), share=E('p159ShareBtn'), txt=E('p159DownloadTxtBtn'), prev=E('p159ChunkPrev'), next=E('p159ChunkNext'), cc=E('p159CopyChunk');
+    if(prep) prep.addEventListener('click',()=>prepare());
+    if(copy) copy.addEventListener('click',copyAll);
+    if(share) share.addEventListener('click',shareJSON);
+    if(txt) txt.addEventListener('click',()=>downloadText('txt','text/plain'));
+    if(prev) prev.addEventListener('click',()=>{chunkIndex=Math.max(0,chunkIndex-1); updateChunkStatus();});
+    if(next) next.addEventListener('click',()=>{const total=lastText?Math.ceil(lastText.length/CHUNK):0; chunkIndex=Math.min(Math.max(0,total-1),chunkIndex+1); updateChunkStatus();});
+    if(cc) cc.addEventListener('click',copyChunk);
+  }
+  function checkpoint(){
+    try{
+      if(!window.JESUS_P23) return;
+      const b=build({p159_auto_checkpoint:true}); if(!b) return;
+      const summary={schema:b.schema, at:new Date().toISOString(), session:b.session, candles:(b.candles||[]).length, events:(b.events||[]).length};
+      localStorage.setItem('JESUS_P159_CHECKPOINT_SUMMARY', JSON.stringify(summary));
+      window.JESUS_P23.logEvent({type:'P159_AUTO_CHECKPOINT', candles:summary.candles, events:summary.events});
+      setStatus('Auto-checkpoint seen · '+summary.candles+' candles · '+summary.events+' events. Final safety still requires Copy/Share before closing.', false);
+    }catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',bind);
+  setTimeout(bind,300);
+  setInterval(checkpoint,10*60*1000);
+  window.addEventListener('beforeunload',()=>{try{prepare({p159_beforeunload:true});}catch(e){}});
+  window.JESUS_P159_EXPORTER={prepare,copyAll,copyChunk,shareJSON,downloadText};
+})();
+</script>
+<script>
+/* JESUS P26 Command Volume Expansion + Conviction Court
+   Live-safe, non-monetary, no future labels. Conviction is not a profit claim.
+*/
+function jesusP26ConvictionCourt(s){
+  const clamp01 = x => Math.max(0, Math.min(1, Number.isFinite(+x) ? +x : 0));
+  const cleanTrinity = (clamp01(s.p8_clean_prob) + clamp01(s.p9_clean_path_prob) + clamp01(s.p10_clean_prob)) / 3;
+  const directionStrength = clamp01(s.jesus_score_v1);
+  const sessionStrength = (clamp01(s.p11_session_clean_prior) + clamp01(s.p11_mission_score)) / 2;
+  let commandPrior = 0.35;
+  if (s.p16_operator_status === 'MICRO_COMMAND_350_700_ROBUST_LOW_VOLUME') commandPrior = 1.00;
+  else if (s.p13_clean_war_status === 'CLEAN_FIRST_WAR_CANDIDATE_79') commandPrior = 0.82;
+  else if (s.trade_now_status_p12 === 'ASCEND_TRADE_NOW') commandPrior = 0.72;
+  else if (s.trade_now_status_p12 === 'SCALP_NOW_350_500') commandPrior = 0.62;
+  let mirrorPenalty = 0;
+  if (s.p8_mirror_band === 'MIRROR_DANGER') mirrorPenalty = 0.20;
+  else if (s.p8_mirror_band === 'DIRTY_SCOUT') mirrorPenalty = 0.08;
+  const score = clamp01(0.34*cleanTrinity + 0.24*directionStrength + 0.18*sessionStrength + 0.24*commandPrior - mirrorPenalty);
+  let status = 'LOW';
+  if (s.p16_operator_status === 'MICRO_COMMAND_350_700_ROBUST_LOW_VOLUME') status = 'DIVINE_COMMAND_350_700';
+  else if (score >= 0.84) status = 'DIVINE_WATCH_NOT_PROMOTED';
+  else if (score >= 0.74) status = 'HIGH_CONVICTION_PROBATION';
+  else if (score >= 0.62) status = 'TACTICAL_CONVICTION';
+  else if (score >= 0.45) status = 'WATCH_CONVICTION';
+  const commandGrade = status === 'DIVINE_COMMAND_350_700';
+  const plain = commandGrade
+    ? 'COMMAND CONVICTION: strict 350p-700p command lane; 900p remains unpromoted.'
+    : status === 'HIGH_CONVICTION_PROBATION'
+      ? 'HIGH CONVICTION BUT NOT COMMAND: useful pressure, still below full promotion law.'
+      : status === 'TACTICAL_CONVICTION'
+        ? 'TACTICAL CONVICTION: movement likely enough for tactical attention, not clean command.'
+        : status === 'WATCH_CONVICTION'
+          ? 'WATCH: insufficient command clarity.'
+          : 'LOW / AVOID: do not force the trade.';
+  return {score, status, commandGrade, plain, cleanTrinity, directionStrength, sessionStrength, commandPrior, mirrorPenalty};
+}
+
+</script>
+<script>
+/* JESUS P27 Command Volume Expansion War - live-safe addendum */
+function jesusP27VolumeStatus(s){
+  if (s.p27_command_grade === true || s.p26_conviction_status === 'DIVINE_COMMAND_350_700') {
+    return {status:'STRICT_COMMAND_VOLUME_EVENT', commandGrade:true, target:'350p-700p', note:'900p not promoted unless separately sealed.'};
+  }
+  if (['HIGH_CONVICTION_PROBATION','TACTICAL_CONVICTION','TACTICAL'].includes(s.jesus_conviction_status || s.p26_conviction_status || '')) {
+    return {status:'VOLUME_PROBATION_ONLY', commandGrade:false, target:'tactical only', note:'Movement may exist, but clean-first >80 command law is not proven.'};
+  }
+  return {status:'NO_COMMAND_VOLUME', commandGrade:false, target:'none', note:'No strict command-volume lane active.'};
+}
+
+</script>
+<script>
+/* JESUS_PHASE30_DIRTY_PATH_TACTICAL_EXECUTION_LAW — wide-lane dirty-path tactical law. No money fields. No future labels in live use. */
+(function(root){
+ const LAW=Object.freeze({version:'P30',sourceRole:'TACTICAL_VOLUME_350_500_DIRTY_PATH',revivalTarget:350,maxRevivalAfterAdverseMinutes:79,minP10CleanProb:0.0,minP11MissionScore:0.0,p8MirrorBandFilter:'ANY',promotedCommand:false,operatorStatus:'TACTICAL_DIRTY_PATH_REVIVAL_WATCH',targetAuthority:'350_500_TACTICAL_ONLY'});
+ function classify(state){if(!state||state.stale)return {status:'STALE_NO_DECISION',conviction:'LOW',text:'Feed stale. No decision.'};const role=state.p29Role||state.role||'';if(role!==LAW.sourceRole&&!state.tacticalGrade)return null;return {status:'TACTICAL_DIRTY_PATH_REVIVAL_WATCH',conviction:'TACTICAL_CONVICTION',target:'350p-500p tactical only',text:'Wide lane: direction is useful but path is dirty. Expect adverse-first risk; wait for revival/confirmation and do not call this clean command.'};}
+ root.JESUS_PHASE30_TACTICAL_LAW=LAW; root.jesusClassifyDirtyPathTactical=classify;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+/* JESUS_PHASE31_TACTICAL_CLOCKS_AND_INVALIDATION_LAW
+   Live-safe tactical clock pack for JESUS. No money fields. No future labels.
+   Purpose: convert wide dirty-path role into wait/pullback/revival/invalidation statuses. */
+(function(root){
+  const JESUS_PHASE31_CLOCKS = Object.freeze({
+  "source_role": "TACTICAL_VOLUME_350_500_DIRTY_PATH",
+  "pullback_threshold_points": 350,
+  "revival_target_points": 350,
+  "secondary_revival_target_points": 500,
+  "pullback_clock_minutes": 39,
+  "revival_clock_minutes": 79,
+  "hard_expiry_minutes": 118,
+  "tick_size": 1e-07,
+  "command_promotion": false,
+  "operator_status": "TACTICAL_DIRTY_PATH_REVIVAL_CLOCK",
+  "conviction": "TACTICAL_CONVICTION_ONLY"
+});
+
+  function nowMs(){ return Date.now(); }
+  function signOf(dir){ return String(dir||'').toUpperCase().startsWith('LONG') ? 1 : -1; }
+  function ptsFromPrice(a,b){ return (a-b)/JESUS_PHASE31_CLOCKS.tick_size; }
+
+  function createJesusTacticalClock(seed){
+    if(!seed) return null;
+    return {
+      version:'P31',
+      role: seed.role || seed.p29Role || JESUS_PHASE31_CLOCKS.source_role,
+      direction: seed.direction || seed.direction_v1 || 'UNKNOWN',
+      sourcePrice: Number(seed.price || seed.close || seed.sourcePrice),
+      sourceTime: Number(seed.time || seed.sourceTime || nowMs()),
+      pullbackTouched:false,
+      pullbackTime:null,
+      pullbackPrice:null,
+      revivalTouched:false,
+      revivalTime:null,
+      revivalPrice:null,
+      status:'TACTICAL_WAIT_PULLBACK',
+      conviction:'TACTICAL_CONVICTION_ONLY',
+      target:'350p-500p tactical only'
+    };
+  }
+
+  function updateJesusTacticalClock(clock, live){
+    if(!clock || !live) return {status:'NO_CLOCK', text:'No tactical clock is active.'};
+    const px = Number(live.price || live.close || live.px);
+    const t = Number(live.time || nowMs());
+    if(!(px>0) || !(clock.sourcePrice>0)) return {status:'STALE_NO_DECISION', text:'No valid live price.'};
+    const ageM = (t-clock.sourceTime)/60000;
+    const s = signOf(clock.direction);
+    const favorablePts = s>0 ? ptsFromPrice(px, clock.sourcePrice) : ptsFromPrice(clock.sourcePrice, px);
+    const adversePts = s>0 ? ptsFromPrice(clock.sourcePrice, px) : ptsFromPrice(px, clock.sourcePrice);
+
+    if(ageM > JESUS_PHASE31_CLOCKS.hard_expiry_minutes){
+      clock.status='TACTICAL_EXPIRED';
+      return {status:clock.status, conviction:'LOW', ageMinutes:ageM, favorablePts, adversePts, text:'Dirty-path tactical clock expired. Do not chase.'};
+    }
+
+    if(!clock.pullbackTouched){
+      if(ageM > JESUS_PHASE31_CLOCKS.pullback_clock_minutes){
+        clock.status='PULLBACK_MISSED_EXPIRE_TO_WATCH';
+        return {status:clock.status, conviction:'WATCH_CONVICTION', ageMinutes:ageM, favorablePts, adversePts, text:'Expected pullback did not arrive in time. Demote to watch; no chase.'};
+      }
+      if(adversePts >= JESUS_PHASE31_CLOCKS.pullback_threshold_points){
+        clock.pullbackTouched=true; clock.pullbackTime=t; clock.pullbackPrice=px; clock.status='PULLBACK_TOUCHED_WAIT_REVIVAL';
+        return {status:clock.status, conviction:'TACTICAL_CONVICTION_ONLY', ageMinutes:ageM, favorablePts, adversePts, text:'Adverse pullback touched. Now wait for revival confirmation.'};
+      }
+      clock.status='TACTICAL_WAIT_PULLBACK';
+      return {status:clock.status, conviction:'TACTICAL_CONVICTION_ONLY', ageMinutes:ageM, favorablePts, adversePts, text:'Wide dirty-path lane: wait for adverse pullback before tactical action.'};
+    }
+
+    const revivalAgeM = (t-clock.pullbackTime)/60000;
+    if(revivalAgeM > JESUS_PHASE31_CLOCKS.revival_clock_minutes){
+      clock.status='REVIVAL_FAILED_EXPIRED';
+      return {status:clock.status, conviction:'LOW', ageMinutes:ageM, revivalAgeMinutes:revivalAgeM, favorablePts, adversePts, text:'Pullback came, but revival did not arrive in time. Stand down.'};
+    }
+    if(favorablePts >= JESUS_PHASE31_CLOCKS.secondary_revival_target_points){
+      clock.revivalTouched=true; clock.revivalTime=t; clock.revivalPrice=px; clock.status='TACTICAL_REVIVAL_500_CONFIRMED';
+      return {status:clock.status, conviction:'TACTICAL_HIGH', ageMinutes:ageM, revivalAgeMinutes:revivalAgeM, favorablePts, adversePts, text:'500p tactical revival confirmed. Still not clean command; manage as tactical.'};
+    }
+    if(favorablePts >= JESUS_PHASE31_CLOCKS.revival_target_points){
+      clock.revivalTouched=true; clock.revivalTime=t; clock.revivalPrice=px; clock.status='TACTICAL_REVIVAL_350_CONFIRMED';
+      return {status:clock.status, conviction:'TACTICAL_CONVICTION', ageMinutes:ageM, revivalAgeMinutes:revivalAgeM, favorablePts, adversePts, text:'350p tactical revival confirmed. Do not upgrade to strict command unless strict seal appears.'};
+    }
+    clock.status='PULLBACK_TOUCHED_WAIT_REVIVAL';
+    return {status:clock.status, conviction:'TACTICAL_CONVICTION_ONLY', ageMinutes:ageM, revivalAgeMinutes:revivalAgeM, favorablePts, adversePts, text:'Pullback touched; revival not confirmed yet.'};
+  }
+
+  root.JESUS_PHASE31_CLOCKS = JESUS_PHASE31_CLOCKS;
+  root.createJesusTacticalClock = createJesusTacticalClock;
+  root.updateJesusTacticalClock = updateJesusTacticalClock;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* JESUS_PHASE32_INTEGRATED_COMMAND_TACTICAL_COCKPIT
+   Live-safe, non-monetary. Command lane and tactical dirty-path lane are separated.
+   No future target labels, no realised money metrics, no P&L, no fees.
+*/
+(function(){
+'use strict';
+const POINT=0.0000001;
+const MAX_CANDLES=5000;
+let priceStream=[], candleMap=new Map(), candles=[], wsPrimary=null, wsFallback=null;
+let primaryTries=0, fallbackTries=0, lastLive=0, liveSource='—', lastRange={h:null,l:null}, lastDecision=null, activeEventT=0, activeTacticalClock=null, lastStrictFlag=false, lastTacticalFlag=false, lastTrueLightStatus='', lastDualShaperStatus='';
+const guard={pulseTimer:null,watchdogTimer:null,heartbeatTimer:null,lastRescue:0,rescueCount:0,lastError:'NONE',lastRoute:'BOOT',lastMessageAt:0,autoReconnect:true};
+const E=id=>document.getElementById(id);
+function fmtPx(p){return Number(p).toFixed(7)}
+function mytDate(t){return new Date((t||Date.now()) + (new Date().getTimezoneOffset()+480)*60000)}
+function mytHM(t){const d=mytDate(t); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function minuteKey(t){return Math.floor(Number(t||Date.now())/60000)*60000}
+function setChip(id,text,cls){const el=E(id); if(!el)return; el.textContent=text; el.className='chip '+(cls||'warn')}
+function setPill(id,text,cls){const el=E(id); if(!el)return; el.textContent=text; el.className='pill '+(cls||'')}
+function setFeed(s,cls){setChip('feedChip',s,cls)}
+function setSource(s){liveSource=s; if(E('sourceText'))E('sourceText').textContent=s}
+function setLog(msg,kind){const el=E('evidenceLog'); if(!el)return; const c=kind==='bad'?'badtxt':kind==='warn'?'warntxt':'oktxt'; el.innerHTML='<div><span class="'+c+'">'+mytHM()+'</span> '+String(msg).replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m]))+'</div>'+el.innerHTML; while(el.children.length>90)el.removeChild(el.lastChild)}
+function restoreMemory(){candles=window.JESUS_P23.loadCandles()||[]; candleMap.clear(); candles.forEach(c=>candleMap.set(c.t,c)); if(candles.length){const c=candles[candles.length-1]; E('livePrice').textContent=fmtPx(c.c);} setChip('memoryChip','MEM '+candles.length,candles.length?'ok':'warn');}
+function updateCurrentCandle(px,t){const k=minuteKey(t); let c=candleMap.get(k); if(!c){c={t:k,o:px,h:px,l:px,c:px,source:'live'}; candleMap.set(k,c); candles.push(c);} else {c.h=Math.max(c.h,px); c.l=Math.min(c.l,px); c.c=px; c.source='live';} candles.sort((a,b)=>a.t-b.t); while(candles.length>MAX_CANDLES){const old=candles.shift(); candleMap.delete(old.t);} window.JESUS_P23.upsertCandle(c); setChip('memoryChip','MEM '+candles.length,'ok'); return c;}
+function rebuildCandlesFromKlines(data){candleMap.clear(); candles=[]; priceStream=[]; for(const row of data){const t=+row[0], o=+row[1], h=+row[2], l=+row[3], c=+row[4]; if(!(c>0))continue; const obj={t:minuteKey(t),o,h,l,c,source:'bootstrap'}; candleMap.set(obj.t,obj); candles.push(obj); priceStream.push({t:obj.t+59000,px:c});} candles.sort((a,b)=>a.t-b.t); window.JESUS_P23.saveCandles(candles);}
+async function unzipMaybe(ab){if(typeof ab==='string')return ab; try{if(window.DecompressionStream){const s=new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip')); return new TextDecoder().decode(await new Response(s).arrayBuffer());}}catch(e){} return null;}
+function socketState(ws){return !ws?'NONE':ws.readyState===0?'CONNECTING':ws.readyState===1?'OPEN':ws.readyState===2?'CLOSING':'CLOSED'}
+function closeSockets(){try{if(guard.heartbeatTimer)clearInterval(guard.heartbeatTimer)}catch(e){} try{if(wsPrimary){wsPrimary.onclose=null;wsPrimary.onerror=null;wsPrimary.onmessage=null;wsPrimary.close();}}catch(e){} try{if(wsFallback){wsFallback.onclose=null;wsFallback.onerror=null;wsFallback.onmessage=null;wsFallback.close();}}catch(e){} wsPrimary=null; wsFallback=null;}
+function startHeartbeat(ws,label){try{if(guard.heartbeatTimer)clearInterval(guard.heartbeatTimer)}catch(e){} guard.heartbeatTimer=setInterval(()=>{const age=Date.now()-(lastLive||guard.lastMessageAt||0); if(ws&&ws.readyState===1&&label==='BingX'){try{ws.send('Ping')}catch(e){guard.lastError='heartbeat failed'}} if(age>18000&&guard.autoReconnect)rescueStream('heartbeat silent');},6000);}
+async function restPulse(){try{guard.lastRoute='REST_PULSE'; const r=await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=1000PEPEUSDT',{cache:'no-store'}); const m=await r.json(); const c=m.lastPrice||m.close||m.price, h=m.highPrice, l=m.lowPrice; if(c){setSource('Binance REST pulse'); setFeed('REST LIVE','ok'); pushPrice(c,h,l); guard.lastError='NONE'; return true;}}catch(e){guard.lastError='REST failed: '+e.message} return false;}
+function startRestPulse(){if(guard.pulseTimer)clearInterval(guard.pulseTimer); guard.pulseTimer=setInterval(()=>{const age=Date.now()-(lastLive||0); if(!lastLive || age>12000 || socketState(wsPrimary)!=='OPEN') restPulse();},12000);}
+function rescueStream(reason){const n=Date.now(); if(n-(guard.lastRescue||0)<5000)return; guard.lastRescue=n; guard.rescueCount++; setFeed('RESCUE '+guard.rescueCount,'warn'); window.JESUS_P23.logEvent({type:'STREAM_RESCUE', reason, rescueCount:guard.rescueCount}); restPulse(); primaryTries=0; fallbackTries=0; closeSockets(); setTimeout(()=>connectPrimary(),600);}
+function startWatchdog(){if(guard.watchdogTimer)clearInterval(guard.watchdogTimer); guard.watchdogTimer=setInterval(()=>{const age=Date.now()-(lastLive||0); if(!lastLive)return; if(age>15000){setFeed('STALE '+Math.round(age/1000)+'s','warn'); restPulse();} if(age>30000)rescueStream('stale '+Math.round(age/1000)+'s'); renderDecision();},4000);}
+function connectFallback(){if(fallbackTries>=8){setFeed('FEED BLOCKED','bad');return} fallbackTries++; let ws; try{ws=new WebSocket('wss://fstream.binance.com/ws/1000pepeusdt@ticker'); wsFallback=ws;}catch(e){setFeed('FALLBACK BLOCKED','bad');return} setSource('Binance fallback'); setFeed('CONNECT BINANCE','warn'); let timeout=setTimeout(()=>{try{ws.close()}catch(e){}},9000); ws.onmessage=function(ev){let m; try{m=JSON.parse(ev.data)}catch(e){return} if(m&&m.c){clearTimeout(timeout); setFeed('BINANCE LIVE','ok'); setSource('Binance'); pushPrice(m.c,m.h,m.l);}}; ws.onclose=function(){clearTimeout(timeout); if(Date.now()-lastLive>10000)setTimeout(connectFallback,1800)}; ws.onerror=function(){try{ws.close()}catch(e){}};}
+function connectPrimary(){if(primaryTries>=4){connectFallback();return} primaryTries++; let ws; try{ws=new WebSocket('wss://open-api-swap.bingx.com/swap-market'); wsPrimary=ws; ws.binaryType='arraybuffer';}catch(e){connectFallback();return} setSource('BingX'); setFeed('CONNECT BINGX','warn'); let timeout=setTimeout(()=>{try{ws.close()}catch(e){}},9000); ws.onopen=function(){guard.lastRoute='BINGX_OPEN'; guard.lastMessageAt=Date.now(); startHeartbeat(ws,'BingX'); try{ws.send(JSON.stringify({id:'jesus-p32-'+Date.now(),reqType:'sub',dataType:'1000PEPE-USDT@ticker'}));}catch(e){guard.lastError='subscribe failed'}}; ws.onmessage=async function(ev){let txt=await unzipMaybe(ev.data); if(txt===null)return; if(txt==='Ping'){try{ws.send('Pong')}catch(e){} return} let m; try{m=JSON.parse(txt)}catch(e){return} if(m&&m.ping){try{ws.send(JSON.stringify({pong:m.ping}))}catch(e){} return} if(m&&m.data){let d=m.data,c=d.c||d.lastPrice||d.close||d.p,h=d.h||d.highPrice,l=d.l||d.lowPrice; if(c){clearTimeout(timeout); guard.lastRoute='BINGX_WS'; guard.lastMessageAt=Date.now(); setFeed('BINGX LIVE','ok'); setSource('BingX'); pushPrice(c,h,l);}}}; ws.onclose=function(){clearTimeout(timeout); if(Date.now()-lastLive>10000)setTimeout(connectPrimary,1600)}; ws.onerror=function(){try{ws.close()}catch(e){}};}
+async function bootstrapHistory(){try{setFeed('BOOTSTRAP','warn'); const r=await fetch('https://fapi.binance.com/fapi/v1/klines?symbol=1000PEPEUSDT&interval=1m&limit=900',{cache:'no-store'}); const data=await r.json(); if(Array.isArray(data)){rebuildCandlesFromKlines(data); if(candles.length){const last=candles[candles.length-1]; E('livePrice').textContent=fmtPx(last.c); setChip('barChip','BAR '+mytHM(last.t),'ok');} window.JESUS_P23.logEvent({type:'BOOTSTRAP', status:'LOADED', candles:candles.length}); setFeed('BOOT OK','ok');}}catch(e){setFeed('BOOT FAIL','bad'); window.JESUS_P23.logEvent({type:'BOOTSTRAP', status:'FAILED', error:e.message});}}
+function sync(){primaryTries=0;fallbackTries=0;lastLive=0;closeSockets();setFeed('SYNCING','warn');bootstrapHistory().finally(()=>{connectPrimary(); startRestPulse(); startWatchdog(); renderDecision();});}
+function rng(arr,get){return arr.length?Math.max(...arr.map(get))-Math.min(...arr.map(get)):0}
+function avg(arr,get){return arr.length?arr.reduce((a,x)=>a+get(x),0)/arr.length:0}
+function runtimeState(){if(candles.length<80)return {feed_stale:true, bar_stale:true, stale:true}; const last=candles[candles.length-1]; const prev=candles[candles.length-2]||last; const recent=candles.slice(-80); const r4=(last.c-(candles[candles.length-5]||prev).c)/POINT; const r13=(last.c-(candles[candles.length-14]||prev).c)/POINT; const r39=(last.c-(candles[candles.length-40]||prev).c)/POINT; const hi=Math.max(...recent.map(c=>c.h)), lo=Math.min(...recent.map(c=>c.l)); const span=Math.max(POINT,hi-lo); const pos=(last.c-lo)/span; const vol13=avg(recent.slice(-13),c=>(c.h-c.l)/POINT); const vol39=avg(recent.slice(-39),c=>(c.h-c.l)/POINT); const hour=mytDate(last.t).getHours(); const dir=(r13<0 && r39<0)?'SHORT':(r13>0&&r39>0?'LONG':(r4<0?'SHORT':'LONG'));
+  // P32 live-safe approximations from current/past bars only. These are cockpit proxies, not future labels.
+  const eprFlowEntanglement = Math.min(1, Math.abs(r13)/(vol13*3+1)) * (Math.sign(r13)===Math.sign(r39)?1:0.45);
+  const cleanCandidate=(dir==='SHORT' && [12,13,15,16].indexOf(hour)>=0 && Math.abs(r13)>=30 && vol13>=20 && pos<0.55 && eprFlowEntanglement>=0.18);
+  const wideDirty=(Math.abs(r39)>=95 || Math.abs(r13)>=65 || vol39>=55) && !cleanCandidate;
+  const mirrorBand=cleanCandidate?'NEUTRAL':(vol13>95||pos>0.82||pos<0.18?'MIRROR_DANGER':'DIRTY_SCOUT');
+  const state=cleanCandidate?'ACTUAL_STATE':(wideDirty?'FORMATION':'WATCH');
+  if((cleanCandidate||wideDirty) && !activeEventT) activeEventT=last.t; if(!(cleanCandidate||wideDirty)) activeEventT=0;
+  return {feed_stale:Date.now()-lastLive>30000, bar_stale:Date.now()-last.t>180000, stale:Date.now()-lastLive>45000,
+    p13_clean_war_status:cleanCandidate?'CLEAN_FIRST_WAR_CANDIDATE_79':(wideDirty?'DIRECTIONAL_ASCEND_CLEAN_UNPROVEN':(mirrorBand==='MIRROR_DANGER'?'WAIT_FOR_SECOND_CONFIRMATION':'AVOID_IMMEDIATE_TRADE')),
+    p8_mirror_band:mirrorBand, direction_v1:dir, direction:dir, myt_hour:hour,
+    p7_predicted_horizon:Math.abs(r13)>80?'0-13m':'14-39m', state_pred_p7:state==='ACTUAL_STATE'?'ACTUAL_STATE':'PRE_FORMATION', runtime_state:state,
+    event_age_m:activeEventT?Math.floor((Date.now()-activeEventT)/60000):null, currentSide:null,
+    one_m_change_points:Math.round((last.c-prev.c)/POINT), close:last.c, price:last.c, time:last.t,
+    p8_clean_prob:cleanCandidate?0.82:(wideDirty?0.42:0.35), p9_clean_path_prob:cleanCandidate?0.84:(wideDirty?0.39:0.32), p10_clean_prob:cleanCandidate?0.81:(wideDirty?0.44:0.31), jesus_score_v1:cleanCandidate?0.86:(wideDirty?0.73:0.35), p11_session_clean_prior:[12,13,15,16].indexOf(hour)>=0?0.80:0.50, p11_mission_score:wideDirty?0.68:(cleanCandidate?0.83:0.35),
+    p16_operator_status:cleanCandidate?'MICRO_COMMAND_350_700_ROBUST_LOW_VOLUME':'', trade_now_status_p12:cleanCandidate?'ASCEND_TRADE_NOW':(wideDirty?'SCALP_NOW_350_500':'WATCH_ONLY'), p17_command_grade:cleanCandidate, p17_tactical_grade:wideDirty, tacticalGrade:wideDirty, p29Role:wideDirty?'TACTICAL_VOLUME_350_500_DIRTY_PATH':'', role:wideDirty?'TACTICAL_VOLUME_350_500_DIRTY_PATH':'', epr_flow_entanglement:eprFlowEntanglement, position_80m:pos, vol13_points:vol13, vol39_points:vol39
+  };}
+function updateTacticalClock(s){let tacticalLaw=window.jesusClassifyDirtyPathTactical?window.jesusClassifyDirtyPathTactical(s):null; if(tacticalLaw && !activeTacticalClock){activeTacticalClock=window.createJesusTacticalClock({role:'TACTICAL_VOLUME_350_500_DIRTY_PATH', direction:s.direction_v1, price:s.close, time:Date.now()}); window.JESUS_P23.logEvent({type:'TACTICAL_CLOCK_ARMED', direction:s.direction_v1, source:'P147_TRUE_LIGHT'}); setLog('tactical dirty-path clock armed','warn');} if(!tacticalLaw && activeTacticalClock && ['TACTICAL_EXPIRED','REVIVAL_FAILED_EXPIRED','PULLBACK_MISSED_EXPIRE_TO_WATCH'].indexOf(activeTacticalClock.status)>=0) activeTacticalClock=null; if(activeTacticalClock) return window.updateJesusTacticalClock(activeTacticalClock,{price:s.close,time:Date.now()}); return {status:tacticalLaw?tacticalLaw.status:'NO_TACTICAL_CLOCK', conviction:tacticalLaw?tacticalLaw.conviction:'LOW', text:tacticalLaw?tacticalLaw.text:'No wide dirty-path tactical lane active.'};}
+
+function p147AllocationSnapshot(s, decision, conviction, volume, tactical, discipline){
+  const strictCommand = decision && decision.grade === 'COMMAND';
+  const tacticalRail = !!(s && (s.tacticalGrade || s.p17_tactical_grade || String(s.role||'').indexOf('TACTICAL')>=0));
+  const metaRailActive = strictCommand || tacticalRail || (decision && decision.grade === 'TACTICAL');
+  const sessionPulseSupport = !!(tacticalRail && conviction && (String(conviction.status||'').indexOf('WATCH')>=0 || String(conviction.status||'').indexOf('TACTICAL')>=0 || Number(conviction.score||0) >= 0.45));
+  const pulseSupport = !!(conviction && Number(conviction.score||0) >= 0.62);
+  const waveletSupport = !!(s && ((Number(s.p8_clean_prob||0)+Number(s.p9_clean_path_prob||0)+Number(s.p10_clean_prob||0))/3 >= 0.60));
+  const macroRunway = !!(volume && String(volume.status||'').indexOf('MACRO')>=0);
+  const missionAlive = !!(s && String(s.meta_mission_state||s.missionState||'').indexOf('MISSION_ALIVE')>=0);
+  const hiddenReservoir = !!(s && (s.hiddenReservoirWatch || String(s.p8_mirror_band||'').indexOf('BLACK_HOLE')>=0));
+  const supportClass = (pulseSupport||sessionPulseSupport) && waveletSupport ? 'DUAL_TRUE_LIGHT_PULSE_AND_WAVELET' :
+    sessionPulseSupport ? 'SESSION_PULSE_ONLY' :
+    pulseSupport ? 'PULSE_ONLY' :
+    waveletSupport ? 'WAVELET_ONLY' : 'UNSUPPORTED_BASE_RAIL';
+  const alloc = window.JESUS_TRUE_LIGHT_META_ALLOCATION && window.JESUS_TRUE_LIGHT_META_ALLOCATION.truthAllocation ?
+    window.JESUS_TRUE_LIGHT_META_ALLOCATION.truthAllocation({
+      rail: strictCommand ? 'STRICT_COMMAND' : (macroRunway?'MACRO_RUNWAY_900_SEAL':(tacticalRail?'TACTICAL_350_500_VALID_RAIL':'WATCH_ONLY')),
+      supportClass, missionState: missionAlive?'MISSION_ALIVE':'MISSION_UNKNOWN',
+      hiddenReservoirWatch:hiddenReservoir, noForce:false
+    }) : {status:'TRUE_LIGHT_KERNEL_MISSING', permission:'WATCH', confidence:'UNKNOWN', reason:'P113 kernel missing.'};
+  const dual = (typeof jesusDualShaperTruth === 'function') ? jesusDualShaperTruth({
+    metaRailActive, pulseSupport, sessionPulseSupport, waveletSupport, strictCommand, macroRunway, missionAlive, hiddenReservoir
+  }) : {status:'DUAL_SHAPER_KERNEL_MISSING', command:'WATCH', light:'UNKNOWN'};
+  return {supportClass, trueLight:alloc, dualShaper:dual, metaRailActive, strictCommand, tacticalRail, sessionPulseSupport, pulseSupport, waveletSupport, macroRunway, missionAlive, hiddenReservoir};
+}
+
+function renderDecision(){const s=runtimeState(); const audit=window.JESUS_P18.auditLiveState(s); let decision=audit.ok?window.JESUS_P18.classifyTradeNow(s):{status:'LEAK_BLOCKED',grade:'VOID',answer:'Live state rejected due to forbidden future fields.',targets:[]}; const conviction=window.jesusP26ConvictionCourt?window.jesusP26ConvictionCourt(s):{status:'—',score:0,plain:'—'}; const volume=window.jesusP27VolumeStatus?window.jesusP27VolumeStatus(Object.assign({},s,{p26_conviction_status:conviction.status, jesus_conviction_status:conviction.status, p27_command_grade:decision.grade==='COMMAND'})):{status:'—',note:'—'}; const tactical=updateTacticalClock(s); const discipline=window.jesusP21OperatorDiscipline?window.jesusP21OperatorDiscipline(Object.assign({},s,{p17_trade_now_answer:decision.status,p17_command_grade:decision.grade==='COMMAND',p17_tactical_grade:decision.grade==='TACTICAL'||s.tacticalGrade})):{status:'—',text:'—'}; const p147=p147AllocationSnapshot(s,decision,conviction,volume,tactical,discipline); lastDecision={s,decision,conviction,volume,tactical,discipline,trueLight:p147.trueLight,dualShaper:p147.dualShaper,supportClass:p147.supportClass,p147,audit,t:Date.now()}; if(p147.trueLight.status!==lastTrueLightStatus){window.JESUS_P23.logEvent({type:'TRUE_LIGHT_SNAPSHOT', status:p147.trueLight.status, permission:p147.trueLight.permission, confidence:p147.trueLight.confidence, supportClass:p147.supportClass, decision:decision.status, conviction:conviction.status, tactical:tactical.status, feed_stale:!!s.feed_stale, bar_stale:!!s.bar_stale}); lastTrueLightStatus=p147.trueLight.status;} if(p147.dualShaper.status!==lastDualShaperStatus){window.JESUS_P23.logEvent({type:'DUAL_SHAPER_SNAPSHOT', status:p147.dualShaper.status, command:p147.dualShaper.command, light:p147.dualShaper.light, supportClass:p147.supportClass, decision:decision.status}); lastDualShaperStatus=p147.dualShaper.status;} if(tactical && tactical.status==='STALE_NO_DECISION' && s && !s.feed_stale){window.JESUS_P23.logEvent({type:'TACTICAL_STALE_DIAGNOSTIC', feed_stale:!!s.feed_stale, bar_stale:!!s.bar_stale, decision:decision.status, note:'Tactical clock stale while feed is not stale; separate tactical-clock issue from feed health.'});}
+  let word=decision.grade==='COMMAND'?'TRADE NOW':(s.tacticalGrade?'TACTICAL CLOCK':decision.grade==='TACTICAL'?'TACTICAL':decision.grade==='WAIT'?'WAIT':decision.grade==='AVOID'?'AVOID':decision.grade==='VOID'?'NO VERDICT':'WATCH');
+  E('commandWord').textContent=word; E('commandAnswer').textContent=s.tacticalGrade&&!decision.commandGrade?'Wide lane active: do not force immediate clean entry. Use tactical clock status below. '+decision.answer:decision.answer; E('commandTargets').textContent='Targets: '+(decision.targets&&decision.targets.length?decision.targets.join(' · '):(s.tacticalGrade?'350p · 500p tactical only':'—'));
+  E('convictionStatus').textContent=conviction.status||'—'; E('convictionScore').textContent=Number.isFinite(conviction.score)?Math.round(conviction.score*100)+'%':'—'; E('volumeStatus').textContent=volume.status||'—'; E('convictionText').textContent=(conviction.plain||'')+' · '+(volume.note||'');
+  E('tacticalStatus').textContent=tactical.status||'—'; E('tacticalAge').textContent=Number.isFinite(tactical.ageMinutes)?Math.max(0,Math.floor(tactical.ageMinutes))+'m · fav '+Math.round(tactical.favorablePts||0)+'p / adv '+Math.round(tactical.adversePts||0)+'p':'—'; E('tacticalText').textContent=tactical.text||'—';
+  E('disciplineStatus').textContent=discipline.status||'—'; E('disciplineText').textContent=discipline.text||'—'; E('eventAge').textContent=s.event_age_m==null?'—':s.event_age_m+'m'; E('pointsText').textContent=Number.isFinite(s.one_m_change_points)?s.one_m_change_points+'p':'—'; E('stateText').textContent=s.runtime_state||'—';
+  setPill('promotionPill', decision.grade==='COMMAND'?'PROMOTED 350–700':'NOT COMMAND', decision.grade==='COMMAND'?'green':s.tacticalGrade?'amber':'red'); setPill('volumePill', s.tacticalGrade?'WIDE TACTICAL':'STRICT/WAIT', s.tacticalGrade?'amber':decision.grade==='COMMAND'?'green':''); setPill('leakPill', audit.ok?'LEAK AUDIT PASS':'LEAK BLOCKED', audit.ok?'green':'red');
+  const last=candles[candles.length-1]; if(last) setChip('barChip','BAR '+mytHM(last.t),s.bar_stale?'bad':'ok');
+  if(decision.grade==='COMMAND'&&!lastStrictFlag){window.JESUS_P23.logEvent({type:'STRICT_COMMAND_EVENT', decision:decision.status, conviction:conviction.status}); setLog('strict command event detected','ok');} lastStrictFlag=decision.grade==='COMMAND';
+  if(s.tacticalGrade&&!lastTacticalFlag){window.JESUS_P23.logEvent({type:'TACTICAL_WIDE_EVENT', role:s.p29Role, tactical:tactical.status}); setLog('wide tactical event detected','warn');} lastTacticalFlag=!!s.tacticalGrade;
+}
+function pushPrice(px,hi,lo){px=parseFloat(px); if(!(px>0))return; lastLive=Date.now(); priceStream.push({t:lastLive,px}); if(priceStream.length>3000)priceStream.shift(); const c=updateCurrentCandle(px,lastLive); E('livePrice').textContent=fmtPx(px); if(hi&&lo){lastRange={h:+hi,l:+lo}; E('rangeText').textContent=fmtPx(lo)+' → '+fmtPx(hi);} else if(lastRange.h&&lastRange.l){E('rangeText').textContent=fmtPx(lastRange.l)+' → '+fmtPx(lastRange.h);} const fresh=window.JESUS_P23.freshness(lastLive,c.t); setFeed(liveSource.toUpperCase()+' LIVE',fresh.feedFresh?'ok':'warn'); renderDecision();}
+function wake(reason){setFeed('WAKE '+reason,'warn'); window.JESUS_P23.logEvent({type:'WAKE',reason}); const age=Date.now()-(lastLive||0); if(age>8000||socketState(wsPrimary)!=='OPEN'){restPulse(); primaryTries=0;fallbackTries=0; closeSockets(); setTimeout(()=>connectPrimary(),300);} renderDecision();}
+setInterval(()=>{E('mytClock').textContent='MYT '+mytHM();},1000); E('mytClock').textContent='MYT '+mytHM();
+setInterval(()=>{window.JESUS_P23.logEvent({type:'HEARTBEAT', feed:liveSource, source:liveSource, decision:lastDecision?lastDecision.decision.status:'NONE', conviction:lastDecision?lastDecision.conviction.status:'NONE', tactical:lastDecision?lastDecision.tactical.status:'NONE', trueLight:lastDecision&&lastDecision.trueLight?lastDecision.trueLight.status:'NONE', trueLightPermission:lastDecision&&lastDecision.trueLight?lastDecision.trueLight.permission:'NONE', dualShaper:lastDecision&&lastDecision.dualShaper?lastDecision.dualShaper.status:'NONE', supportClass:lastDecision?lastDecision.supportClass:'NONE', feed_stale:lastDecision&&lastDecision.s?!!lastDecision.s.feed_stale:null, bar_stale:lastDecision&&lastDecision.s?!!lastDecision.s.bar_stale:null, candles:candles.length});},60000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wake('return'); else window.JESUS_P23.logEvent({type:'PAGE_HIDDEN'}); }); window.addEventListener('focus',()=>wake('focus')); window.addEventListener('pageshow',e=>{ if(e.persisted) wake('restore'); }); window.addEventListener('online',()=>wake('network')); window.addEventListener('offline',()=>{setFeed('OFFLINE','bad'); window.JESUS_P23.logEvent({type:'OFFLINE'});});
+E('exportBtn').addEventListener('click',()=>{ if(window.JESUS_P159_EXPORTER){ window.JESUS_P159_EXPORTER.prepare({lastDecision, activeTacticalClock, clickedExport:true}); window.JESUS_P159_EXPORTER.copyAll(); window.JESUS_P159_EXPORTER.shareJSON(); } else { window.JESUS_P23.downloadBundle({lastDecision, activeTacticalClock}); } }); E('syncBtn').addEventListener('click',sync); E('markBtn').addEventListener('click',()=>{window.JESUS_P23.logEvent({type:'MANUAL_OBSERVATION', decision:lastDecision?lastDecision.decision.status:'NONE', conviction:lastDecision?lastDecision.conviction.status:'NONE', tactical:lastDecision?lastDecision.tactical.status:'NONE', trueLight:lastDecision&&lastDecision.trueLight?lastDecision.trueLight.status:'NONE', trueLightPermission:lastDecision&&lastDecision.trueLight?lastDecision.trueLight.permission:'NONE', dualShaper:lastDecision&&lastDecision.dualShaper?lastDecision.dualShaper.status:'NONE', supportClass:lastDecision?lastDecision.supportClass:'NONE', price:candles.length?candles[candles.length-1].c:null}); setLog('manual observation marked with true-light snapshot','ok');}); E('clearBtn').addEventListener('click',()=>{const ok=confirm('P159 WARNING: this clears evidence events. Do not clear during field trial. Type DELETE on next prompt only if you intentionally want to destroy the evidence.'); if(!ok)return; const word=prompt('Type DELETE to clear evidence. Anything else cancels.'); if(word!=='DELETE'){setLog('clear cancelled','warn');return;} window.JESUS_P23.clearEvidence(); E('evidenceLog').innerHTML=''; setLog('evidence log cleared','warn');});
+restoreMemory(); sync(); window.JESUS_P23.logEvent({type:'P159_HARDENED_RECORDER_BOOT', status:'EXPORT_FALLBACKS_READY'}); setLog('P159 hardened true-light evidence recorder booted — Copy/Share exporter armed','ok');
+})();
+</script>
+
+<script id="jesus-p68-reservoir-truth-patch">
+(function(){
+  function ensurePanel(){
+    if(document.getElementById('reservoirTruthCard')) return;
+    const target=document.querySelector('main')||document.body;
+    const div=document.createElement('section');
+    div.id='reservoirTruthCard';
+    div.className='reservoirTruthCard';
+    div.innerHTML='<h2>Reservoir Truth Governor</h2><div class="reservoirTruthGrid"><div class="reservoirTruthBox"><b>Reservoir State</b><span id="p68ReservoirState">BOOTING</span></div><div class="reservoirTruthBox"><b>No-Force Law</b><span id="p68NoForce">ACTIVE</span></div><div class="reservoirTruthBox"><b>900p Layer</b><span id="p68Macro">WATCH</span></div><div class="reservoirTruthBox"><b>Filler Gate</b><span id="p68Filler">BLOCKED</span></div></div><div class="reservoirTruthText" id="p68ReservoirText">Waiting for cockpit states.</div>';
+    target.appendChild(div);
+  }
+  function txt(id){const e=document.getElementById(id); return e?String(e.textContent||''):'';}
+  function classify(){
+    const command=txt('commandWord'); const volume=txt('volumeStatus'); const tactical=txt('tacticalStatus'); const conviction=txt('convictionStatus');
+    let state='BASELINE_GOVERNOR', msg='Use valid command/tactical/rolling governor. Hidden reservoir remains watch-only unless confirmation appears.';
+    let macro='WATCH', filler='BLOCKED', noforce='ACTIVE';
+    if(command.includes('TRADE NOW')){state='STRICT_COMMAND_ACTIVE'; msg='Strict command active. Keep sacred law; do not blend with filler.';}
+    else if(tactical.includes('REVIVAL')||tactical.includes('PULLBACK')){state='TACTICAL_CLOCK_ACTIVE'; msg='Dirty-path tactical clock active. This is tactical, not clean command.';}
+    else if(volume.includes('LOW')||volume.includes('PROBATION')){state='HIDDEN_RESERVOIR_WATCH'; msg='Reservoir may exist, but filler is blocked until staged confirmation.';}
+    if(conviction.includes('MACRO')||tactical.includes('900')) macro='MACRO_SEAL_WATCH';
+    document.getElementById('p68ReservoirState').textContent=state;
+    document.getElementById('p68NoForce').textContent=noforce;
+    document.getElementById('p68Macro').textContent=macro;
+    document.getElementById('p68Filler').textContent=filler;
+    document.getElementById('p68ReservoirText').textContent=msg;
+  }
+  ensurePanel(); classify(); setInterval(classify,2000);
+})();
+</script>
+
+<!-- JESUS PHASE81 META GOVERNOR INTEGRATION PATCH -->
+<script>
+
+/* JESUS PHASE79 META GOVERNOR KERNEL ADDENDUM
+   Non-monetary, live-safe control law. No target profit, PnL, fee, notional, or future labels. */
+(function(){
+  function n(x,d){ x=Number(x); return Number.isFinite(x)?x:d; }
+  function classifyMissionGovernor(s){
+    const fixedPts = n(s.fixedMissionPoints, 0);
+    const rollingPts = n(s.rolling24hMissionPoints, 0);
+    const rollingEvents = n(s.rolling24hEvents, 0);
+    const hiddenReservoir = !!s.hiddenReservoirWatch;
+    const structuralNoForce = !!s.structuralNoForce;
+    const strictCommand = !!s.strictCommandActive;
+    const macroSeal = !!s.macroRunway900Seal;
+    const tacticalClock = String(s.tacticalClockStatus||'').includes('CONFIRMED');
+
+    if (strictCommand) return {status:'STRICT_COMMAND_ALLOWED', action:'Trade permission only if operator discipline is clean.'};
+    if (macroSeal) return {status:'MACRO_RUNWAY_ALLOWED_245M', action:'Macro runway only; not a scalp.'};
+    if (tacticalClock) return {status:'TACTICAL_CLOCK_ALLOWED_DIRTY_PATH', action:'Dirty-path tactical only; manage as tactical, not clean command.'};
+    if (fixedPts >= 1500) return {status:'FIXED_MISSION_ALIVE__DO_NOT_FORCE', action:'Stop forcing. Protect discipline.'};
+    if (rollingPts >= 1500) return {status:'ROLLING_CARRY_FORWARD_ALIVE__DO_NOT_FORCE', action:'Rolling mission alive. Do not manufacture extra entries.'};
+    if (rollingPts >= 1200 && rollingEvents >= 2) return {status:'ROLLING_NEAR_MISSION__WAIT_FOR_QUALITY', action:'Wait for quality. No filler.'};
+    if (structuralNoForce) return {status:'STRUCTURAL_NO_FORCE__DO_NOT_FILL', action:'Stand down. No count-forcing.'};
+    if (hiddenReservoir) return {status:'HIDDEN_RESERVOIR_WATCH_ONLY__NO_ENTRY', action:'Watch only until future conversion law is promoted.'};
+    return {status:'TRUE_LOW_DENSITY_MISS__RESEARCH_ONLY', action:'No safe live filler currently promoted.'};
+  }
+  window.JESUS_PHASE79_META_GOVERNOR = { classifyMissionGovernor };
+})();
+
+(function(){
+  function renderMetaGovernor(){
+    try{
+      const s = window.JESUS_LIVE_STATE || window.jesusState || {};
+      const g = window.JESUS_PHASE79_META_GOVERNOR && window.JESUS_PHASE79_META_GOVERNOR.classifyMissionGovernor ? window.JESUS_PHASE79_META_GOVERNOR.classifyMissionGovernor(s) : {status:'META_GOVERNOR_WAITING', action:'Waiting for live state.'};
+      let el = document.getElementById('jesus-meta-governor-panel');
+      if(!el){
+        el = document.createElement('section');
+        el.id='jesus-meta-governor-panel';
+        el.className='card commandCard';
+        el.innerHTML='<div class="label">PHASE 81 · META GOVERNOR</div><div class="command" id="jesus-meta-governor-status">WAIT</div><div class="answer" id="jesus-meta-governor-action">Waiting for live state.</div><div class="targets">Doctrine: strict command / macro runway / tactical clock / rolling carry-forward / no-force.</div>';
+        const wrap = document.querySelector('.wrap') || document.body;
+        const after = document.querySelector('.top');
+        if(after && after.parentNode) after.parentNode.insertBefore(el, after.nextSibling); else wrap.prepend(el);
+      }
+      const st=document.getElementById('jesus-meta-governor-status');
+      const ac=document.getElementById('jesus-meta-governor-action');
+      if(st) st.textContent=g.status||'WAIT';
+      if(ac) ac.textContent=g.action||'Waiting for valid JESUS state.';
+    }catch(e){}
+  }
+  window.JESUS_RENDER_META_GOVERNOR = renderMetaGovernor;
+  setInterval(renderMetaGovernor, 5000);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', renderMetaGovernor); else renderMetaGovernor();
+})();
+</script>
+<!-- END JESUS PHASE81 PATCH -->
+
+
+<!-- JESUS PHASE 90 — PULSE RAIL SUPPORT PATCH -->
+<section id="jesus-pulse-rail-support" style="margin:16px 0;padding:14px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(210,255,224,.06);">
+  <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;">Pulse Rail Support</div>
+  <div id="jesusPulseRailStatus" style="font-size:20px;font-weight:800;margin-top:6px;">PULSE NEUTRAL — RAIL UNCHANGED</div>
+  <div style="font-size:13px;opacity:.78;margin-top:6px;">Pulse shaping is promoted as a rail governor only. It strengthens or downgrades existing rails; it does not create independent entries.</div>
+</section>
+<script>
+(function(){
+  window.JESUS_PULSE_RAIL_EPIPHANY_V1 = window.JESUS_PULSE_RAIL_EPIPHANY_V1 || {
+    classify(meta){ const rail=String(meta&&meta.rail||''); const pulse=String(meta&&meta.pulse||''); if(rail.includes('STRICT')&&pulse.includes('SUPPORT')) return 'PULSE SUPPORTED STRICT COMMAND'; if(rail.includes('TACTICAL')&&pulse.includes('SUPPORT')) return 'PULSE SUPPORTED TACTICAL RAIL'; if(pulse.includes('CONFLICT')) return 'PULSE CONFLICT — WAIT / DOWNGRADE'; return 'PULSE NEUTRAL — RAIL UNCHANGED'; }
+  };
+})();
+</script>
+
+
+<script>
+window.JESUS_PULSE_META_GOVERNOR_V2={
+  classify:function(s){
+    const rail=(s.rail||s.stackRole||'').toString();
+    const pulse=(s.pulseSupport||s.pulse||'').toString();
+    const mission=(s.missionState||'').toString();
+    if(rail.includes('STRICT_COMMAND')) return {status:'STRICT_COMMAND_ALLOWED', action:'strict command rail remains sacred'};
+    if(rail.includes('MACRO')||rail.includes('900')) return {status:'MACRO_900_RUNWAY_ALLOWED_245M', action:'macro runway only; do not scalp-chase'};
+    if(pulse.includes('350_700')) return {status:'PULSE_CONFIRMED_350_700', action:'higher target rail supported'};
+    if(pulse.includes('350_500')) return {status:'PULSE_CONFIRMED_350_500', action:'tactical rail supported'};
+    if(mission.includes('ALIVE')) return {status:'MISSION_ALIVE_DO_NOT_FORCE_WEAK_PULSE', action:'protect mission; wait only for strict or macro'};
+    if(rail.includes('TACTICAL')) return {status:'TACTICAL_WEAK_PULSE_SIZE_DOWN_OR_WAIT', action:'do not treat as clean command'};
+    return {status:'WATCH_ONLY_NO_PULSE_CONFIRMATION', action:'wait'};
+  }
+};
+</script>
+
+<section style="border:1px solid #9fd; padding:12px; margin:12px; border-radius:12px;"><h2>JESUS P94 Pulse Meta-Governor</h2><p>Pulse is now an allocation governor: strict/macro first, pulse-supported tactical second, weak pulse only if mission not alive.</p></section><script>// JESUS P97 — Session Pulse Operator Shield
+(function(){
+ window.JESUS_SESSION_PULSE_SHIELD_V1={
+  classify:function(s){
+   const base=(s.baseRail||s.rail||'').toString(); const p=(s.sessionPulse||'NO_ADAPTIVE_SESSION_PULSE').toString();
+   if(base.includes('STRICT_COMMAND')) return 'STRICT_COMMAND_OVERRIDES_SESSION_PULSE';
+   if(base.includes('MACRO')) return 'MACRO_RUNWAY_OVERRIDES_SESSION_PULSE';
+   if(p.includes('350_700')) return 'SESSION_PULSE_SUPPORTS_350_700_RAIL';
+   if(p.includes('350_500')) return 'SESSION_PULSE_SUPPORTS_350_500_TACTICAL';
+   return 'NO_SESSION_PULSE_SUPPORT__WAIT_OR_SIZE_DOWN';
+  }
+ };
+})();
+</script><section style="border:1px solid #8f8;padding:12px;margin:12px;border-radius:12px"><h2>P97 Session Pulse Shield</h2><p>Session pulse support is a shield/confirming layer, not a naked trigger.</p></section>
+<!-- JESUS P110 Dual-Shaper Coherence Patch -->
+<section id="jesus-dual-shaper-coherence-panel" style="border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;margin:16px 0;background:rgba(255,255,255,.04);">
+  <h2>JESUS Dual-Shaper Coherence</h2>
+  <p><strong>Law:</strong> Pulse and wavelet do not create naked entries. They grade already-valid rails.</p>
+  <div><strong>Dual True Light:</strong> pulse pressure support + wavelet structure support + valid meta rail.</div>
+  <div><strong>Pressure Light:</strong> pulse support without wavelet; allow only with rail context.</div>
+  <div><strong>Structure Light:</strong> wavelet support without pulse; wait for pressure unless strict command.</div>
+  <div><strong>No Shaped Light:</strong> downgrade / wait / skip unless strict command is sacred.</div>
+</section>
+<script>
+/* JESUS P109 Dual-Shaper Meta Policy Addendum
+   Pulse = pressure support. Wavelet = structure support.
+   This layer does not create naked entries. It only grades existing validated rails. */
+function jesusDualShaperTruth({metaRailActive=false,pulseSupport=false,sessionPulseSupport=false,waveletSupport=false,strictCommand=false,macroRunway=false,missionAlive=false,hiddenReservoir=false}={}){
+  const pulseAny = !!(pulseSupport || sessionPulseSupport);
+  const wave = !!waveletSupport;
+  let status='NO_SHAPED_SUPPORT';
+  let command='WAIT / DOWNGRADE';
+  let light='DARK';
+  if(hiddenReservoir){ return {status:'HIDDEN_RESERVOIR_WATCH_ONLY', command:'WATCH ONLY — NO FILLER', light:'RESERVOIR_SHADOW'}; }
+  if(missionAlive && !strictCommand && !macroRunway){ return {status:'MISSION_ALREADY_ALIVE', command:'DO NOT FORCE WEAK RAIL', light:'MISSION_LIGHT'}; }
+  if(pulseAny && wave){ status='DUAL_TRUE_LIGHT_PULSE_AND_WAVELET'; command=metaRailActive?'ALLOW EXISTING RAIL WITH HIGHEST CONFIDENCE':'WAIT FOR VALID RAIL'; light='DUAL_TRUE_LIGHT'; }
+  else if(sessionPulseSupport){ status='SESSION_PULSE_LIGHT'; command=metaRailActive?'ALLOW TACTICAL/STRICT WITH WARNINGS':'WAIT FOR RAIL'; light='PRESSURE_LIGHT'; }
+  else if(pulseAny){ status='PULSE_PRESSURE_LIGHT'; command=metaRailActive?'ALLOW ONLY WITH RAIL CONTEXT':'WAIT'; light='PRESSURE_LIGHT'; }
+  else if(wave){ status='WAVELET_STRUCTURE_LIGHT'; command=strictCommand?'STRICT COMMAND MAY PROCEED':'WAIT FOR PRESSURE CONFIRMATION'; light='STRUCTURE_LIGHT'; }
+  else { status='UNSUPPORTED_BASE_RAIL'; command=strictCommand?'STRICT COMMAND ONLY — SIZE DOWN AWARENESS':'WAIT / SKIP'; light='NO_SHAPED_LIGHT'; }
+  return {status,command,light};
+}
+window.JESUS_DUAL_SHAPER_PATCH='P110_DUAL_SHAPER_COHERENCE_PATCH_ACTIVE';
+</script>
+
+
+
+<section class="card commandCard" id="p114TrueLightAllocationCard">
+  <div class="label">P114 TRUE-LIGHT META ALLOCATION</div>
+  <div class="command" style="font-size:23px" id="trueLightAllocationStatus">BALANCED PROTECTED GOVERNOR</div>
+  <div class="answer" id="trueLightAllocationAnswer">
+    JESUS now separates truth lights from mission coverage. Dual light is highest confidence; session pulse carries volume; macro runway remains sacred; unsupported rails are downgraded unless strict command overrides.
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="metric"><b id="dualLightMetric">94.19%</b><span>Dual light OOS 350p</span></div>
+    <div class="metric"><b id="sessionLightMetric">92.76%</b><span>Session pulse OOS 350p</span></div>
+    <div class="metric"><b id="balancedMetric">92.11%</b><span>Balanced gov OOS 350p</span></div>
+    <div class="metric"><b id="allocationMetric">68.21%</b><span>Active 1500p hit</span></div>
+  </div>
+  <div class="pillrow">
+    <span class="pill green">DUAL TRUE LIGHT = SUPREME CONFIDENCE</span>
+    <span class="pill green">SESSION PULSE = MISSION SUPPORT</span>
+    <span class="pill amber">PULSE ONLY = PROBATION</span>
+    <span class="pill amber">WAVELET ONLY = WAIT FOR PRESSURE</span>
+    <span class="pill red">UNSUPPORTED = DOWNGRADE</span>
+  </div>
+  <div class="small" style="margin-top:10px">This panel does not create new entries. It allocates permission across already accepted JESUS rails.</div>
+</section>
+<script id="jesus-p113-true-light-kernel">
+/* JESUS P113 — TRUE-LIGHT META ALLOCATION KERNEL
+   Live-safe doctrine only. It does not create naked entries.
+   Inputs should be current rail state + pulse/wavelet/session support + mission governor state.
+*/
+(function(){
+  function truthAllocation(state){
+    state = state || {};
+    const rail = String(state.rail || state.stackRole || 'WATCH_ONLY');
+    const support = String(state.supportClass || 'UNSUPPORTED_BASE_RAIL');
+    const mission = String(state.missionState || 'MISSION_UNKNOWN');
+    const hiddenReservoir = !!state.hiddenReservoirWatch;
+    const noForce = !!state.noForce || mission.includes('NO_FORCE');
+    const missionAlive = mission.includes('MISSION_ALIVE') || mission.includes('ROLLING_CARRY_FORWARD');
+    const strict = rail.includes('STRICT') || rail.includes('COMMAND');
+    const macro = rail.includes('MACRO_RUNWAY_900_SEAL');
+    const dual = support.includes('DUAL_TRUE_LIGHT');
+    const session = support.includes('SESSION_PULSE');
+    const pulseOnly = support.includes('PULSE_ONLY') || support.includes('PULSE_PRESSURE');
+    const waveOnly = support.includes('WAVELET_ONLY') || support.includes('WAVELET_STRUCTURE');
+    const unsupported = support.includes('UNSUPPORTED');
+
+    if(hiddenReservoir) return {status:'HIDDEN_RESERVOIR_WATCH_ONLY', permission:'NO_ENTRY', confidence:'WATCH', reason:'Range exists, but conversion edge was not accepted.'};
+    if(noForce) return {status:'STRUCTURAL_NO_FORCE', permission:'NO_ENTRY', confidence:'BLOCKED', reason:'No-force governor overrides shaped-data enthusiasm.'};
+    if(missionAlive && unsupported && !strict && !macro) return {status:'MISSION_ALIVE_WEAK_RAIL_BLOCKED', permission:'NO_ENTRY', confidence:'BLOCKED', reason:'Mission already alive; weak unsupported rail is not needed.'};
+    if(strict && dual) return {status:'STRICT_COMMAND_DUAL_TRUE_LIGHT', permission:'ALLOW_STRICT', confidence:'SUPREME', reason:'Strict rail plus pulse/wavelet coherence.'};
+    if(strict) return {status:'STRICT_COMMAND_SACRED', permission:'ALLOW_STRICT', confidence:'HIGH', reason:'Strict command remains sacred, but watch shaped support.'};
+    if(macro) return {status:'MACRO_RUNWAY_SEAL_ALLOWED', permission:'ALLOW_MACRO_245M', confidence: dual || session ? 'HIGH' : 'MACRO_ONLY', reason:'P45 macro runway seal remains separate 245m layer.'};
+    if(dual) return {status:'DUAL_TRUE_LIGHT_ALLOWED', permission:'ALLOW_WITH_DISCIPLINE', confidence:'VERY_HIGH', reason:'Pulse and wavelet agree on a valid rail.'};
+    if(session) return {status:'SESSION_PULSE_LIGHT_ALLOWED', permission:'ALLOW_WITH_WARNINGS', confidence:'HIGH', reason:'Session pressure supports valid rail; not clean sacred by itself.'};
+    if(pulseOnly) return {status:'PULSE_ONLY_PROBATION', permission:'WAIT_OR_REDUCE', confidence:'MEDIUM_LOW', reason:'Pressure exists but structural coherence is missing.'};
+    if(waveOnly) return {status:'WAVELET_ONLY_PREPARE', permission:'WAIT_FOR_PRESSURE', confidence:'MEDIUM_LOW', reason:'Structure exists but pressure confirmation is missing.'};
+    if(unsupported) return {status:'UNSUPPORTED_BASE_RAIL_DOWNGRADED', permission:'WAIT_OR_SKIP', confidence:'LOW', reason:'Base rail lacks shaped-data support.'};
+    return {status:'WATCH_ONLY', permission:'NO_ENTRY', confidence:'UNKNOWN', reason:'No accepted rail allocation state.'};
+  }
+  window.JESUS_TRUE_LIGHT_META_ALLOCATION = {version:'P113', truthAllocation};
+})();
+</script>
+
+</body>
+</html>
+
+<!-- P102 patch: operator behaviour + multiple true lights overlay. Non-monetary; no future-label target leakage. -->
+
+<!-- P106: shaped-data dual governor overlay. -->
+
+<!-- P116 field trial copy: true-light allocation, dual-shaper coherence, operator shield. -->
